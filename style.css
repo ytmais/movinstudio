@@ -311,32 +311,31 @@ iframe {
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
 }
 
-.preview-actions-group {
+.preview-mode-switch {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-}
-
-.btn-toggle-interact {
-  min-height: 32px;
-  padding: 0.28rem 0.75rem;
+  background-color: rgba(74, 46, 27, 0.08);
+  padding: 2px;
   border-radius: 9999px;
-  font-size: 0.72rem;
+}
+
+.preview-mode-btn {
+  min-height: 30px;
+  padding: 0.25rem 0.72rem;
+  border-radius: 9999px;
+  font-size: 0.71rem;
   font-weight: 700;
+  color: rgba(24, 21, 18, 0.72);
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.preview-mode-btn:hover {
   color: var(--accent-espresso);
-  background-color: #FFFFFF;
-  border: 1px solid rgba(74, 46, 27, 0.2);
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.btn-toggle-interact:hover {
-  background-color: var(--accent-gold-soft);
-}
-
-.btn-toggle-interact.is-active {
+.preview-mode-btn.active {
   background-color: var(--accent-espresso);
   color: #FFFFFF;
-  border-color: var(--accent-espresso);
   box-shadow: 0 2px 8px rgba(74, 46, 27, 0.28);
 }
 
@@ -351,17 +350,32 @@ iframe {
 .live-loading-overlay {
   position: absolute;
   inset: 0;
-  z-index: 5;
+  z-index: 10;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.55rem;
   padding: 1rem;
   text-align: center;
   font-size: 0.78rem;
   font-weight: 600;
-  color: rgba(24, 21, 18, 0.65);
+  color: rgba(24, 21, 18, 0.7);
   background: linear-gradient(180deg, #FAF8F5 0%, #F1EBE2 100%);
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.loading-spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  border: 2.5px solid rgba(74, 46, 27, 0.16);
+  border-top-color: var(--accent-espresso);
+  animation: spinLoader 0.75s linear infinite;
+}
+
+@keyframes spinLoader {
+  to { transform: rotate(360deg); }
 }
 
 .preview-viewport.is-loaded .live-loading-overlay {
@@ -386,19 +400,15 @@ iframe {
   height: 800px;
   border: 0;
   display: block;
-  pointer-events: none;
-}
-
-.preview-viewport.is-interactive .live-desktop-iframe {
   pointer-events: auto;
 }
 
 .live-snapshot-img {
-  max-width: none;
-  width: 1280px;
-  height: 800px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: top;
+  object-position: top center;
+  display: block;
 }
 
 @media (min-width: 1024px) {
@@ -521,6 +531,24 @@ iframe {
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
+.detect-loc-btn {
+  min-height: 38px;
+  padding: 0.42rem 0.9rem;
+  border-radius: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #4A2E1B 0%, #7C4D2B 100%);
+  border: 1px solid rgba(217, 155, 38, 0.55);
+  box-shadow: 0 4px 12px -4px rgba(74, 46, 27, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.detect-loc-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -4px rgba(74, 46, 27, 0.55);
+}
+
 .sim-loc-btn {
   min-height: 38px;
   padding: 0.4rem 0.75rem;
@@ -538,74 +566,134 @@ iframe {
 }
 
 .sim-loc-btn.active {
+  background-color: var(--accent-gold);
+  color: var(--text-ink);
+  border-color: var(--accent-gold);
+}
+
+/* Filter Kategori Panel Samping */
+.map-filter-chip {
+  min-height: 32px;
+  padding: 0.28rem 0.68rem;
+  border-radius: 9999px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: rgba(24, 21, 18, 0.72);
+  background-color: #FFFFFF;
+  border: 1px solid rgba(74, 46, 27, 0.14);
+  transition: all 0.2s ease;
+}
+
+.map-filter-chip:hover {
+  background-color: var(--accent-gold-soft);
+  color: var(--accent-espresso);
+}
+
+.map-filter-chip.active {
   background-color: var(--accent-espresso);
   color: #FFFFFF;
   border-color: var(--accent-espresso);
 }
 
-.sim-gps-btn {
-  border-style: dashed;
-  border-color: var(--accent-gold);
-}
-
-/* Pulsing User Radar Pin on Leaflet */
+/* Pulsing User Radar Pin (Merah-Emas) on Leaflet */
 .user-radar-marker {
   position: relative;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
 }
 
 .user-radar-dot {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   transform: translate(-50%, -50%);
   border-radius: 9999px;
-  background-color: #0EA5E9;
+  background: radial-gradient(circle at 35% 35%, #FBBF24 0%, #DC2626 72%);
   border: 2.5px solid #FFFFFF;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-  z-index: 2;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.75), 0 2px 6px rgba(0, 0, 0, 0.4);
+  z-index: 3;
 }
 
 .user-radar-pulse {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   transform: translate(-50%, -50%);
   border-radius: 9999px;
-  background-color: rgba(14, 165, 233, 0.38);
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.42) 0%, rgba(217, 155, 38, 0.32) 70%);
+  border: 1.5px solid rgba(217, 155, 38, 0.75);
   animation: radarPing 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
   z-index: 1;
 }
 
 @keyframes radarPing {
   0% {
-    transform: translate(-50%, -50%) scale(0.35);
-    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.32);
+    opacity: 0.95;
   }
   100% {
-    transform: translate(-50%, -50%) scale(1.35);
+    transform: translate(-50%, -50%) scale(1.45);
     opacity: 0;
   }
 }
 
-/* Custom POI Marker */
-.poi-pin-badge {
+/* Custom HTML/SVG Category Markers with Glow */
+.poi-svg-marker {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 9999px;
-  background-color: var(--accent-espresso);
   color: #FFFFFF;
-  border: 2px solid var(--accent-gold);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-  font-size: 14px;
+  border: 2.5px solid #FFFFFF;
+  transition: transform 0.2s ease;
+}
+
+.poi-svg-marker:hover {
+  transform: scale(1.12);
+}
+
+.poi-svg-marker svg {
+  width: 17px;
+  height: 17px;
+}
+
+.poi-wisata {
+  background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.24), 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.poi-kuliner {
+  background: linear-gradient(135deg, #4A2E1B 0%, #D99B26 100%);
+  box-shadow: 0 0 0 4px rgba(217, 155, 38, 0.28), 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.poi-transportasi {
+  background: linear-gradient(135deg, #0369A1 0%, #0EA5E9 100%);
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.25), 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.poi-selected {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 6px rgba(217, 155, 38, 0.55), 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* Animated Dashed Polyline Route */
+.route-polyline-animated {
+  stroke-dasharray: 8 10;
+  animation: routeFlow 1.4s linear infinite;
+}
+
+@keyframes routeFlow {
+  to {
+    stroke-dashoffset: -36;
+  }
 }
 
 .location-item-card {

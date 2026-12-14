@@ -293,14 +293,14 @@
             Karya Nyata yang Sudah Live &amp; Berjalan
           </h2>
           <p class="text-sm sm:text-base text-ink/70 leading-relaxed">
-            Seluruh 5 website berikut ditampilkan secara <strong>live dan utuh</strong> dalam skala layar desktop langsung sejak halaman dibuka. Anda bisa mengaktifkan interaksi klik/scroll di dalam frame atau membuka website aslinya di tab baru.
+            Seluruh 5 karya nyata berikut dilengkapi <strong>Smart Live-Preview</strong> dengan tangkapan layar website asli beresolusi tinggi serta mode <strong>Live Interaktif</strong> yang dapat diklik dan di-scroll langsung.
           </p>
         </div>
 
         <!-- 5 Project Showcase Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 sm:gap-8">
           <!-- ========== KARYA 1: BIMBEL MUTIARA ========== -->
-          <article class="project-card" data-project="bimbel-mutiara">
+          <article class="project-card" data-project="bimbel-mutiara" data-default-mode="snapshot">
             <div class="browser-frame">
               <div class="browser-header">
                 <div class="browser-dots" aria-hidden="true">
@@ -323,29 +323,36 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="browser-ext-link"
-                  title="Buka Website Asli Bimbel Mutiara"
+                  title="Buka Situs Bimbel Mutiara"
                 >
-                  Buka Website Asli ↗
+                  Buka Situs ↗
                 </a>
               </div>
 
               <div class="preview-toolbar">
                 <span class="preview-status-badge">
                   <span class="status-dot"></span>
-                  <span class="status-text">Live Website (1280×800)</span>
+                  <span class="status-text">Menyiapkan pratinjau...</span>
                 </span>
-                <div class="preview-actions-group">
-                  <button type="button" class="btn-toggle-interact" aria-pressed="false">
-                    🖱️ Aktifkan Klik/Scroll
-                  </button>
+                <div class="preview-mode-switch" role="group" aria-label="Pilih mode pratinjau Bimbel Mutiara">
+                  <button type="button" class="preview-mode-btn active" data-preview-mode="snapshot">Tampilan Asli</button>
+                  <button type="button" class="preview-mode-btn" data-preview-mode="iframe">Live Interaktif</button>
                 </div>
               </div>
 
               <div class="preview-viewport" data-live-url="https://bimbelmutiara.id">
-                <div class="live-loading-overlay">Memuat tampilan asli bimbelmutiara.id...</div>
-                <div class="live-frame-stage">
+                <div class="live-loading-overlay">
+                  <span class="loading-spinner" aria-hidden="true"></span>
+                  <span>Memuat tampilan asli bimbelmutiara.id...</span>
+                </div>
+                <img
+                  src=""
+                  alt="Tampilan asli website Bimbel Mutiara"
+                  class="live-snapshot-img hidden"
+                />
+                <div class="live-frame-stage hidden">
                   <iframe
-                    src="https://bimbelmutiara.id"
+                    data-src="https://bimbelmutiara.id"
                     title="Tampilan Live Bimbel Mutiara"
                     width="1280"
                     height="800"
@@ -353,11 +360,6 @@
                     referrerpolicy="no-referrer-when-downgrade"
                     allow="fullscreen"
                   ></iframe>
-                  <img
-                    src=""
-                    alt="Tampilan live website Bimbel Mutiara"
-                    class="live-snapshot-img hidden"
-                  />
                 </div>
               </div>
             </div>
@@ -395,14 +397,14 @@
                   rel="noopener noreferrer"
                   class="btn-visit-site"
                 >
-                  Buka Website Asli ↗
+                  Buka Situs ↗
                 </a>
               </div>
             </div>
           </article>
 
           <!-- ========== KARYA 2: LAGOT ========== -->
-          <article class="project-card" data-project="lagot">
+          <article class="project-card" data-project="lagot" data-default-mode="snapshot">
             <div class="browser-frame">
               <div class="browser-header">
                 <div class="browser-dots" aria-hidden="true">
@@ -425,29 +427,36 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="browser-ext-link"
-                  title="Buka Website Asli LAGOT"
+                  title="Buka Situs LAGOT"
                 >
-                  Buka Website Asli ↗
+                  Buka Situs ↗
                 </a>
               </div>
 
               <div class="preview-toolbar">
                 <span class="preview-status-badge">
                   <span class="status-dot"></span>
-                  <span class="status-text">Live Website (1280×800)</span>
+                  <span class="status-text">Menyiapkan pratinjau...</span>
                 </span>
-                <div class="preview-actions-group">
-                  <button type="button" class="btn-toggle-interact" aria-pressed="false">
-                    🖱️ Aktifkan Klik/Scroll
-                  </button>
+                <div class="preview-mode-switch" role="group" aria-label="Pilih mode pratinjau LAGOT">
+                  <button type="button" class="preview-mode-btn active" data-preview-mode="snapshot">Tampilan Asli</button>
+                  <button type="button" class="preview-mode-btn" data-preview-mode="iframe">Live Interaktif</button>
                 </div>
               </div>
 
               <div class="preview-viewport" data-live-url="https://lagot.vercel.app">
-                <div class="live-loading-overlay">Memuat tampilan asli lagot.vercel.app...</div>
-                <div class="live-frame-stage">
+                <div class="live-loading-overlay">
+                  <span class="loading-spinner" aria-hidden="true"></span>
+                  <span>Memuat tampilan asli lagot.vercel.app...</span>
+                </div>
+                <img
+                  src=""
+                  alt="Tampilan asli website LAGOT"
+                  class="live-snapshot-img hidden"
+                />
+                <div class="live-frame-stage hidden">
                   <iframe
-                    src="https://lagot.vercel.app"
+                    data-src="https://lagot.vercel.app"
                     title="Tampilan Live LAGOT"
                     width="1280"
                     height="800"
@@ -455,11 +464,6 @@
                     referrerpolicy="no-referrer-when-downgrade"
                     allow="fullscreen"
                   ></iframe>
-                  <img
-                    src=""
-                    alt="Tampilan live website LAGOT"
-                    class="live-snapshot-img hidden"
-                  />
                 </div>
               </div>
             </div>
@@ -496,14 +500,14 @@
                   rel="noopener noreferrer"
                   class="btn-visit-site"
                 >
-                  Buka Website Asli ↗
+                  Buka Situs ↗
                 </a>
               </div>
             </div>
           </article>
 
           <!-- ========== KARYA 3: INPOKAN ACEH ========== -->
-          <article class="project-card" data-project="inpokan-aceh">
+          <article class="project-card" data-project="inpokan-aceh" data-default-mode="iframe">
             <div class="browser-frame">
               <div class="browser-header">
                 <div class="browser-dots" aria-hidden="true">
@@ -526,29 +530,36 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="browser-ext-link"
-                  title="Buka Website Asli Inpokan Aceh"
+                  title="Buka Situs Inpokan Aceh"
                 >
-                  Buka Website Asli ↗
+                  Buka Situs ↗
                 </a>
               </div>
 
               <div class="preview-toolbar">
                 <span class="preview-status-badge">
                   <span class="status-dot"></span>
-                  <span class="status-text">Live Website (1280×800)</span>
+                  <span class="status-text">Menyiapkan pratinjau...</span>
                 </span>
-                <div class="preview-actions-group">
-                  <button type="button" class="btn-toggle-interact" aria-pressed="false">
-                    🖱️ Aktifkan Klik/Scroll
-                  </button>
+                <div class="preview-mode-switch" role="group" aria-label="Pilih mode pratinjau Inpokan Aceh">
+                  <button type="button" class="preview-mode-btn" data-preview-mode="snapshot">Tampilan Asli</button>
+                  <button type="button" class="preview-mode-btn active" data-preview-mode="iframe">Live Interaktif</button>
                 </div>
               </div>
 
               <div class="preview-viewport" data-live-url="https://inpokan-aceh.vercel.app">
-                <div class="live-loading-overlay">Memuat tampilan asli inpokan-aceh.vercel.app...</div>
-                <div class="live-frame-stage">
+                <div class="live-loading-overlay">
+                  <span class="loading-spinner" aria-hidden="true"></span>
+                  <span>Memuat tampilan asli inpokan-aceh.vercel.app...</span>
+                </div>
+                <img
+                  src=""
+                  alt="Tampilan asli website Inpokan Aceh"
+                  class="live-snapshot-img hidden"
+                />
+                <div class="live-frame-stage hidden">
                   <iframe
-                    src="https://inpokan-aceh.vercel.app"
+                    data-src="https://inpokan-aceh.vercel.app"
                     title="Tampilan Live Inpokan Aceh"
                     width="1280"
                     height="800"
@@ -556,11 +567,6 @@
                     referrerpolicy="no-referrer-when-downgrade"
                     allow="geolocation; fullscreen"
                   ></iframe>
-                  <img
-                    src=""
-                    alt="Tampilan live website Inpokan Aceh"
-                    class="live-snapshot-img hidden"
-                  />
                 </div>
               </div>
             </div>
@@ -597,14 +603,14 @@
                   rel="noopener noreferrer"
                   class="btn-visit-site"
                 >
-                  Buka Website Asli ↗
+                  Buka Situs ↗
                 </a>
               </div>
             </div>
           </article>
 
           <!-- ========== KARYA 4: KAS LETTING TI-26 ========== -->
-          <article class="project-card" data-project="ti26">
+          <article class="project-card" data-project="ti26" data-default-mode="snapshot">
             <div class="browser-frame">
               <div class="browser-header">
                 <div class="browser-dots" aria-hidden="true">
@@ -627,29 +633,36 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="browser-ext-link"
-                  title="Buka Website Asli Kas Letting TI-26"
+                  title="Buka Situs Kas Letting TI-26"
                 >
-                  Buka Website Asli ↗
+                  Buka Situs ↗
                 </a>
               </div>
 
               <div class="preview-toolbar">
                 <span class="preview-status-badge">
                   <span class="status-dot"></span>
-                  <span class="status-text">Live Website (1280×800)</span>
+                  <span class="status-text">Menyiapkan pratinjau...</span>
                 </span>
-                <div class="preview-actions-group">
-                  <button type="button" class="btn-toggle-interact" aria-pressed="false">
-                    🖱️ Aktifkan Klik/Scroll
-                  </button>
+                <div class="preview-mode-switch" role="group" aria-label="Pilih mode pratinjau Kas Letting TI-26">
+                  <button type="button" class="preview-mode-btn active" data-preview-mode="snapshot">Tampilan Asli</button>
+                  <button type="button" class="preview-mode-btn" data-preview-mode="iframe">Live Interaktif</button>
                 </div>
               </div>
 
               <div class="preview-viewport" data-live-url="https://ti26.vercel.app">
-                <div class="live-loading-overlay">Memuat tampilan asli ti26.vercel.app...</div>
-                <div class="live-frame-stage">
+                <div class="live-loading-overlay">
+                  <span class="loading-spinner" aria-hidden="true"></span>
+                  <span>Memuat tampilan asli ti26.vercel.app...</span>
+                </div>
+                <img
+                  src=""
+                  alt="Tampilan asli website Kas Letting TI-26"
+                  class="live-snapshot-img hidden"
+                />
+                <div class="live-frame-stage hidden">
                   <iframe
-                    src="https://ti26.vercel.app"
+                    data-src="https://ti26.vercel.app"
                     title="Tampilan Live Kas Letting TI-26"
                     width="1280"
                     height="800"
@@ -657,11 +670,6 @@
                     referrerpolicy="no-referrer-when-downgrade"
                     allow="fullscreen"
                   ></iframe>
-                  <img
-                    src=""
-                    alt="Tampilan live website Kas Letting TI-26"
-                    class="live-snapshot-img hidden"
-                  />
                 </div>
               </div>
             </div>
@@ -698,14 +706,14 @@
                   rel="noopener noreferrer"
                   class="btn-visit-site"
                 >
-                  Buka Website Asli ↗
+                  Buka Situs ↗
                 </a>
               </div>
             </div>
           </article>
 
           <!-- ========== KARYA 5: CYBER HOVER 3D ========== -->
-          <article class="project-card lg:col-span-2" data-project="cyber-hover-3d">
+          <article class="project-card lg:col-span-2" data-project="cyber-hover-3d" data-default-mode="iframe">
             <div class="grid grid-cols-1 lg:grid-cols-12">
               <div class="lg:col-span-7 browser-frame lg:rounded-r-none lg:border-r lg:border-espresso/10">
                 <div class="browser-header">
@@ -729,29 +737,36 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="browser-ext-link"
-                    title="Buka Website Asli Cyber Hover 3D"
+                    title="Buka Situs Cyber Hover 3D"
                   >
-                    Buka Website Asli ↗
+                    Buka Situs ↗
                   </a>
                 </div>
 
                 <div class="preview-toolbar">
                   <span class="preview-status-badge">
                     <span class="status-dot"></span>
-                    <span class="status-text">Live Website (1280×800)</span>
+                    <span class="status-text">Menyiapkan pratinjau...</span>
                   </span>
-                  <div class="preview-actions-group">
-                    <button type="button" class="btn-toggle-interact" aria-pressed="false">
-                      🖱️ Aktifkan Klik/Scroll
-                    </button>
+                  <div class="preview-mode-switch" role="group" aria-label="Pilih mode pratinjau Cyber Hover 3D">
+                    <button type="button" class="preview-mode-btn" data-preview-mode="snapshot">Tampilan Asli</button>
+                    <button type="button" class="preview-mode-btn active" data-preview-mode="iframe">Live Interaktif</button>
                   </div>
                 </div>
 
                 <div class="preview-viewport" data-live-url="https://mini-game-cyber-hover-3d.vercel.app/">
-                  <div class="live-loading-overlay">Memuat tampilan asli mini-game-cyber-hover-3d.vercel.app...</div>
-                  <div class="live-frame-stage">
+                  <div class="live-loading-overlay">
+                    <span class="loading-spinner" aria-hidden="true"></span>
+                    <span>Memuat tampilan asli mini-game-cyber-hover-3d.vercel.app...</span>
+                  </div>
+                  <img
+                    src=""
+                    alt="Tampilan asli website Cyber Hover 3D"
+                    class="live-snapshot-img hidden"
+                  />
+                  <div class="live-frame-stage hidden">
                     <iframe
-                      src="https://mini-game-cyber-hover-3d.vercel.app/"
+                      data-src="https://mini-game-cyber-hover-3d.vercel.app/"
                       title="Tampilan Live Cyber Hover 3D"
                       width="1280"
                       height="800"
@@ -759,11 +774,6 @@
                       referrerpolicy="no-referrer-when-downgrade"
                       allow="fullscreen"
                     ></iframe>
-                    <img
-                      src=""
-                      alt="Tampilan live website Cyber Hover 3D"
-                      class="live-snapshot-img hidden"
-                    />
                   </div>
                 </div>
               </div>
@@ -800,7 +810,7 @@
                     rel="noopener noreferrer"
                     class="btn-visit-site"
                   >
-                    Buka Website Asli ↗
+                    Buka Situs ↗
                   </a>
                 </div>
               </div>
@@ -827,19 +837,21 @@
             </p>
           </div>
 
-          <!-- Simulasi Lokasi & GPS Controls -->
-          <div class="bg-white border border-espresso/15 rounded-2xl p-3.5 shadow-sm space-y-2">
-            <div class="flex items-center justify-between gap-3">
-              <span class="text-xs font-bold text-espresso uppercase tracking-wide">Simulasi Lokasi (Desktop/Uji Cepat):</span>
-              <span id="gps-status-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gold-soft text-espresso">
-                Mencari GPS...
+          <!-- Deteksi Lokasi Multi-Lapis & Simulasi Controls -->
+          <div class="bg-white border border-espresso/15 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-espresso uppercase tracking-wide">Radar Posisi Pengunjung:</span>
+              <span id="gps-status-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gold-soft text-espresso border border-gold/30">
+                Mendeteksi lokasi...
               </span>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" class="sim-loc-btn active" data-sim="banda-aceh">📍 Banda Aceh</button>
-              <button type="button" class="sim-loc-btn" data-sim="sabang">🏝️ Sabang</button>
-              <button type="button" class="sim-loc-btn" data-sim="takengon">⛰️ Takengon</button>
-              <button type="button" id="btn-use-gps" class="sim-loc-btn sim-gps-btn">🎯 GPS Saya</button>
+              <button type="button" id="btn-detect-location" class="detect-loc-btn">
+                📍 Deteksi Lokasi Saya
+              </button>
+              <button type="button" class="sim-loc-btn" data-sim="banda-aceh">Banda Aceh</button>
+              <button type="button" class="sim-loc-btn" data-sim="sabang">Sabang</button>
+              <button type="button" class="sim-loc-btn" data-sim="takengon">Takengon</button>
             </div>
           </div>
         </div>
@@ -847,18 +859,18 @@
         <!-- Map + Nearest Sidebar Layout -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <!-- Map Container -->
-          <div class="lg:col-span-8 relative rounded-3xl overflow-hidden border border-espresso/15 shadow-lg bg-slate-900 min-h-[380px] sm:min-h-[480px] lg:min-h-[540px]">
-            <div id="aceh-satellite-map" class="w-full h-full min-h-[380px] sm:min-h-[480px] lg:min-h-[540px] z-10"></div>
+          <div class="lg:col-span-8 relative rounded-3xl overflow-hidden border border-espresso/15 shadow-lg bg-slate-900 min-h-[400px] sm:min-h-[500px] lg:min-h-[580px]">
+            <div id="aceh-satellite-map" class="w-full h-full min-h-[400px] sm:min-h-[500px] lg:min-h-[580px] z-10"></div>
 
-            <!-- Floating Map Mode Switcher (Satelit vs Peta Jalan) -->
-            <div class="map-floating-controls">
+            <!-- Floating Map Mode Switcher (Satelit / Peta Jalan / Dark Mode) -->
+            <div class="map-floating-controls" role="group" aria-label="Pilih mode tampilan peta">
               <button
                 type="button"
                 id="btn-layer-satellite"
                 class="map-layer-btn active"
                 aria-pressed="true"
               >
-                🛰️ Mode Satelit
+                🛰️ Satelit
               </button>
               <button
                 type="button"
@@ -866,25 +878,43 @@
                 class="map-layer-btn"
                 aria-pressed="false"
               >
-                🗺️ Mode Peta Jalan
+                🗺️ Peta Jalan
+              </button>
+              <button
+                type="button"
+                id="btn-layer-dark"
+                class="map-layer-btn"
+                aria-pressed="false"
+              >
+                🌙 Dark Mode
               </button>
             </div>
 
             <!-- Active Coordinate Pill -->
             <div class="map-coord-pill">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-              <span id="active-location-label" class="truncate">Banda Aceh (5.5483, 95.3238)</span>
+              <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse shrink-0"></span>
+              <span id="active-location-label" class="truncate">Mendeteksi lokasi Anda...</span>
             </div>
           </div>
 
-          <!-- Nearest Locations Panel (Haversine Sorted) -->
-          <aside class="lg:col-span-4 bg-white rounded-3xl border border-espresso/15 shadow-lg flex flex-col overflow-hidden max-h-[540px]">
-            <div class="p-4 sm:p-5 border-b border-espresso/10 bg-cream/60 flex items-center justify-between gap-2">
-              <div>
-                <h3 class="font-heading font-bold text-base sm:text-lg text-ink">Rekomendasi Terdekat</h3>
-                <p class="text-xs text-ink/60">Diurutkan otomatis dengan rumus Haversine</p>
+          <!-- Nearest Locations Panel (Haversine Sorted + Filter + Travel Time) -->
+          <aside class="lg:col-span-4 bg-white rounded-3xl border border-espresso/15 shadow-lg flex flex-col overflow-hidden max-h-[580px]">
+            <div class="p-4 sm:p-5 border-b border-espresso/10 bg-cream/60 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-heading font-bold text-base sm:text-lg text-ink">Rekomendasi Terdekat</h3>
+                  <p class="text-xs text-ink/60">Jarak Haversine + estimasi waktu tempuh</p>
+                </div>
+                <span id="locations-count-badge" class="px-2.5 py-1 rounded-full bg-espresso text-white text-xs font-bold shrink-0">8 Titik</span>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-espresso text-white text-xs font-bold shrink-0">8 Titik</span>
+
+              <!-- Category Filter Chips -->
+              <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter kategori lokasi">
+                <button type="button" class="map-filter-chip active" data-filter="all">Semua</button>
+                <button type="button" class="map-filter-chip" data-filter="wisata">Wisata</button>
+                <button type="button" class="map-filter-chip" data-filter="kuliner">Kuliner/Warkop</button>
+                <button type="button" class="map-filter-chip" data-filter="transportasi">Transportasi</button>
+              </div>
             </div>
 
             <div id="nearest-locations-list" class="p-3 sm:p-4 space-y-2.5 overflow-y-auto flex-1">
